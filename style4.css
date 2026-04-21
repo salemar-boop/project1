@@ -1,0 +1,45 @@
+/* Remove default spacing */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Trebuchet MS', sans-serif;
+}
+
+/* Fullscreen GIF background */
+body {
+    background: url("images/ending.gif") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Top-left text */
+.headline {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.8);
+    max-width: 600px;
+}
+
+/* Bottom-left return button */
+.return-button {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    padding: 12px 25px;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: 0.3s ease;
+}
+
+.return-button:hover {
+    background-color: white;
+    color: black;
+}

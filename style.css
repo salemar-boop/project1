@@ -1,0 +1,184 @@
+
+*{
+    font-family:'Courier New', Courier, monospace;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  /* pokeball background */
+  .pokeball {
+    width: 100vw;
+    height: 100vh;
+    background: 
+      linear-gradient(to bottom,
+        red 0%,
+        red 45%,
+        black 45%,
+        black 55%,
+        white 55%,
+        white 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* center button */
+  .center-button {
+    width: 120px;
+    height: 120px;
+    background: white;
+    border: 10px solid black;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.6s ease;
+  }
+  
+  /* expand effect when clicked */
+  .center-button:active {
+    transform: scale(20);
+  }
+  
+
+a {
+
+    transition-duration: 500ms;
+    transform: scale(1,1)
+
+}
+a:hover {
+  
+    transform:scale(1.5, 1.5)
+}
+
+
+.welcome-text {
+    position: absolute;
+    bottom: 20px; 
+    left: 20px;   
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px black;
+    z-index: 2; 
+    pointer-events: none; 
+}
+
+
+
+
+
+
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: linear-gradient(180deg, #dcf8f2 0%, #94aaa6 100%);
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+   
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px; /
+    pointer-events: none; 
+}
+
+/* Hide checkboxes */
+input {
+    display: none;
+}
+
+
+.image-trigger img {
+    width: 400px;     
+    max-width: 85vw;   
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    position: relative; 
+    z-index: 1;
+}
+
+.image-trigger img:hover {
+    transform: scale(1.1);
+}
+
+/* Dialogue box base style */
+.box, .boxx, .boxxx {
+    display: none;
+    margin-top: 30px;
+    padding: 15px 25px;
+    background: white;
+    border: 4px solid black;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    text-align: center;
+    min-width: 250px;
+    box-shadow: 4px 4px 0px black;
+    animation: fadeIn 0.4s ease forwards;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.box:hover,
+.boxx:hover,
+.boxxx:hover {
+    transform: translateY(-3px);
+}
+
+/* Reveal logic */
+#step1:checked + label + .box1 {
+    display: block;
+}
+
+#step2:checked + label + .box2 {
+    display: block;
+}
+
+#step3:checked + label + .box3 {
+    display: block;
+}
+
+/* Link styling */
+.box-link {
+    display: block;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+.box-link:hover {
+    color: #e63946;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
